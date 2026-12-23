@@ -1,6 +1,6 @@
 /* ===== ДАННЫЕ ===== */
 const tours = [
-  {id:1,type:'tour',emoji:'🍷',name:'Вкус Тосканы',destination:'Италия, Флоренция',duration:7,price:120000,rating:'4.9',reviews:230,gradient:'linear-gradient(135deg,#C47D5A 0%,#8B4513 100%)',desc:'Виноградники Кьянти, паста ручной работы и ужины с видом на холмы.'},
+  {id:1,type:'tour',emoji:'🍷',name:'Вкус Тосканы',destination:'Италия, Флоренция',duration:7,price:120000,rating:'4.9',reviews:230,image:'images/toskana.jpg',gradient:'linear-gradient(135deg,#C47D5A 0%,#8B4513 100%)',desc:'Виноградники Кьянти, паста ручной работы и ужины с видом на холмы.'},
   {id:2,type:'tour',emoji:'🥟',name:'Кахетия: вино и застолье',destination:'Грузия, Телави',duration:5,price:65000,rating:'4.8',reviews:180,gradient:'linear-gradient(135deg,#D8A657 0%,#8B6914 100%)',desc:'Домашние вина, хинкали в горах и долгие застолья с тостами.'},
   {id:3,type:'tour',emoji:'🫒',name:'Прованс: трюфели и лаванда',destination:'Франция, Авиньон',duration:6,price:145000,rating:'4.9',reviews:145,gradient:'linear-gradient(135deg,#9B7EC8 0%,#6B4E9B 100%)',desc:'Трюфельные рынки, сыроварни и закаты над лавандовыми полями.'},
   {id:4,type:'tour',emoji:'🥘',name:'Андалусия: гастро-маршрут',destination:'Испания, Севилья',duration:8,price:98000,rating:'4.7',reviews:210,gradient:'linear-gradient(135deg,#E8A04B 0%,#B85C00 100%)',desc:'Тапас-бары, хамон, фламенко и лучшие бодеги юга Испании.'},
