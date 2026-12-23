@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ассоль — путешествия по авторскому рецепту</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="header-inner">
+    <!-- ЛОГОТИП -->
+    <a href="#" class="logo" aria-label="Ассоль — на главную">
+      <img src="Assol.jpeg" alt="Ассоль — путешествия по авторскому рецепту"
+           class="logo-img"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+      <span class="logo-fallback">Ассоль</span>
+    </a>
+
+    <!-- НАВИГАЦИЯ ПО РАЗДЕЛАМ -->
+    <nav class="nav" aria-label="Разделы сайта">
+      <a href="#directions">Популярные направления</a>
+      <a href="#categories">Туры</a>
+      <a href="#steps">Как это работает</a>
+      <a href="#about">О нас</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <!-- ПОИСК + ПОМОЩЬ + РЕГИСТРАЦИЯ + БУРГЕР -->
+    <div class="header-right">
+      <form class="header-search-form" id="headerSearchForm" role="search">
+        <input type="search" class="header-search-input" id="headerSearchInput"
+               placeholder="Поиск туров и разделов..." aria-label="Поиск по турам">
+        <button type="submit" class="header-search-submit" aria-label="Найти">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        </button>
+      </form>
+
+      <button type="button" class="help-btn" id="helpBtn" aria-label="Обучение навигации" title="Обучение навигации">?</button>
+
+      <button type="button" class="btn btn-dark btn-sm" id="registerBtn">Регистрация</button>
+
+      <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </div>
+
+  <!-- МОБИЛЬНОЕ МЕНЮ -->
+  <div class="mobile-menu" id="mobileMenu">
+    <form class="mobile-menu-search" id="mobileSearchForm" role="search">
+      <input type="search" id="mobileSearchInput" placeholder="Поиск туров и разделов..." aria-label="Поиск">
+      <button type="submit" class="header-search-submit" aria-label="Найти">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      </button>
+    </form>
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <a href="#directions">Популярные направления</a>
+      <a href="#categories">Туры и путешествия</a>
+      <a href="#steps">Как это работает</a>
+      <a href="#about">О нас</a>
+      <a href="#contacts">Контакты</a>
+      <button type="button" id="mobileHelpBtn">Обучение навигации</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero-wrap">
+  <section class="hero">
+    <div class="hero-content">
+      <h1><span class="big">Путешествия,</span><span class="small">которые запоминаются</span></h1>
+      <p class="hero-sub">Ассоль — путешествия по авторскому рецепту. Откройте для себя удивительные места и вкусы мира с комфортом и заботой о каждом моменте.</p>
+      <div class="hero-actions">
+        <a href="#search" class="btn btn-light">Найти тур</a>
+        <a href="#directions" class="btn btn-outline">Посмотреть направления</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="search-panel" id="search">
+    <div class="search-tabs">
+      <button class="search-tab active" data-tab="tour">Туры и отели</button>
+      <button class="search-tab" data-tab="sea">Морские круизы</button>
+      <button class="search-tab" data-tab="river">Речные круизы</button>
+    </div>
+    <div class="search-fields">
+      <div class="field field-dest">
+        <label for="destination">Куда</label>
+        <input type="text" id="destination" placeholder="Страна, город или регион">
+      </div>
+      <div class="field">
+        <label for="dateFrom">Заезд</label>
+        <input type="date" id="dateFrom">
+      </div>
+      <div class="field">
+        <label for="dateTo">Выезд</label>
+        <input type="date" id="dateTo">
+      </div>
+      <div class="field field-guests">
+        <label for="guests">Гостей</label>
+        <select id="guests">
+          <option value="1">1 гость</option>
+          <option value="2" selected>2 гостя</option>
+          <option value="3">3 гостя</option>
+          <option value="4">4+ гостей</option>
+        </select>
+      </div>
+      <button class="btn btn-accent search-btn" id="searchBtn">
+        <span>Найти тур</span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<section class="why container">
+  <div class="why-grid">
+    <div class="why-left reveal">
+      <div class="section-label">Почему нас выбирают</div>
+      <h2>Гастрономические путешествия, которые остаются с вами</h2>
+      <p>Мы создаём путешествия, в которые хочется возвращаться: проверенные маршруты, надёжные партнёры и поддержка 24/7 на всех этапах поездки.</p>
+      <div class="socials">
+        <a href="#" class="social" aria-label="Telegram">TG</a>
+        <a href="#" class="social" aria-label="VKontakte">VK</a>
+        <a href="#" class="social" aria-label="Instagram">IG</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-icon">👨‍🍳</div><b>12 лет</b><span>опыта шеф-повара</span></div>
+        <div class="stat"><div class="stat-icon">🗺️</div><b>50+</b><span>авторских маршрутов</span></div>
+        <div class="stat"><div class="stat-icon">🕐</div><b>24/7</b><span>поддержка в пути</span></div>
+      </div>
+    </div>
+    <div class="why-right reveal">
+      <div class="feature">
+        <div class="feature-icon">🧑‍🍳</div>
+        <div><h3>Экспертиза</h3><p>Маршруты создаёт шеф-повар с 12-летним опытом — только проверенные места и вкусы.</p></div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🗓️</div>
+        <div><h3>Всё в одном месте</h3><p>Отели, перелёты, гастроужины, экскурсии и трансферы — всё включено в тур.</p></div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🎧</div>
+        <div><h3>Поддержка 24/7</h3><p>Мы всегда на связи, чтобы помочь вам в любой ситуации до, во время и после поездки.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="directions container" id="directions">
+  <div class="directions-box reveal">
+    <div class="directions-head">
+      <h2>Популярные направления</h2>
+      <p>От тихого отдыха до ярких гастрономических приключений — выберите своё идеальное путешествие.</p>
+    </div>
+    <div class="dest-row" id="destRow"></div>
+    <div class="directions-foot">
+      <button class="btn btn-dark btn-sm" id="allDirectionsBtn">Показать все направления</button>
+      <div class="arrows">
+        <button class="arrow" id="destPrev" aria-label="Назад">‹</button>
+        <button class="arrow" id="destNext" aria-label="Вперёд">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="categories container" id="categories">
+  <h2 class="reveal">Туры и путешествия</h2>
+  <div class="cat-grid">
+    <div class="cat-intro reveal">
+      <p>Подберём идеальный тур под ваши пожелания и бюджет</p>
+      <button class="btn btn-dark btn-sm" id="allToursBtn">Все туры</button>
+    </div>
+    <article class="cat-card reveal" data-cat="tour" style="background:linear-gradient(140deg,#C47D5A 0%,#7c3f1a 100%)">
+      <span class="cat-deco">🍷</span>
+      <span class="cat-icon">🍽️</span>
+      <div class="cat-text"><h3>Гастротуры</h3><p>Авторские маршруты по кухням мира</p></div>
+    </article>
+    <article class="cat-card reveal" data-cat="sea" style="background:linear-gradient(140deg,#3E7FA0 0%,#14384f 100%)">
+      <span class="cat-deco">🌊</span>
+      <span class="cat-icon">🚢</span>
+      <div class="cat-text"><h3>Морские круизы</h3><p>Порты, рынки и гастрономические стоянки</p></div>
+    </article>
+    <article class="cat-card reveal" data-cat="river" style="background:linear-gradient(140deg,#5E8F5E 0%,#264526 100%)">
+      <span class="cat-deco">🏞️</span>
+      <span class="cat-icon">🛶</span>
+      <div class="cat-text"><h3>Речные круизы</h3><p>Винные города и спокойный ритм</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="steps container" id="steps">
+  <h2 class="reveal">Путешествовать легко</h2>
+  <div class="steps-grid">
+    <div class="step reveal"><div class="step-icon">🔍</div><div><div class="step-num">01</div><h3>Выберите направление</h3><p>Найдите идеальное место для вашего отдыха</p></div></div>
+    <div class="step reveal"><div class="step-icon">🎛️</div><div><div class="step-num">02</div><h3>Настройте тур</h3><p>Выберите даты, состав группы и пожелания</p></div></div>
+    <div class="step reveal"><div class="step-icon">💳</div><div><div class="step-num">03</div><h3>Забронируйте</h3><p>Отправьте заявку — быстро и безопасно</p></div></div>
+    <div class="step reveal"><div class="step-icon">✈️</div><div><div class="step-num">04</div><h3>Отправляйтесь в путь</h3><p>Мы подготовим всё, чтобы вы наслаждались поездкой</p></div></div>
+  </div>
+</section>
+
+<section class="about container" id="about">
+  <div class="about-box reveal">
+    <div class="about-photo-col">
+      <div class="about-photo">
+        <img id="timurPhoto" src="timur.jpeg" alt="Тимур Асланов — основатель турагентства «Ассоль»"
+             onerror="this.classList.add('is-missing')">
+        <div class="about-photo-fallback">
+          <span class="about-photo-emoji">👨‍🍳</span>
+          <span class="about-photo-hint">Место для фото</span>
+          <span class="about-photo-note">Тимур Асланов — основатель, шеф-повар и автор маршрутов</span>
+        </div>
+      </div>
+      <div class="about-sign">
+        <div class="about-avatar">Т</div>
+        <div>
+          <div class="about-name">Тимур Асланов</div>
+          <div class="about-role">Основатель, шеф-повар и автор маршрутов</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-content-col">
+      <div class="section-label">О нас</div>
+      <h2>Авторская кухня путешествий</h2>
+      <blockquote class="about-quote">«Хороший вкус рождается там, где есть ветер, соль и немного риска»</blockquote>
+      <div class="about-right">
+        <p>Меня зовут Тимур. До того как открыть «Ассоль», я двенадцать лет был шеф-поваром — работал в ресторанах от Сочи до Тбилиси.</p>
+        <p>Однажды я понял простую вещь: люди запоминают не отели, а запахи, звуки и вкус первого утра на новом месте. Кухня и путешествие устроены одинаково — это про детали и про настроение. Поэтому в турагентстве «Ассоль» мы собираем маршруты как авторское блюдо: только из проверенных компонентов, без «как у всех» и с характером. Если вы устали от туров, где нет нового, — добро пожаловать. Мы подберём вам поездку, после которой захочется готовить что-то новое и жить иначе.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="contacts">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo-badge" aria-label="Ассоль">
+          <img src="Assol.jpeg" alt="Ассоль"
+               class="footer-logo-img"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+          <span class="footer-logo-fallback">Ассоль</span>
+        </a>
+        <p>Путешествия по авторскому рецепту</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-title">Соцсети</div>
+        <a href="#">Telegram</a>
+        <a href="#">VKontakte</a>
+        <a href="#">Instagram</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-title">Контакты</div>
+        <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+        <a href="mailto:hello@assol.travel">hello@assol.travel</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Ассоль. Все права защищены.</div>
+  </div>
+</footer>
+
+<!-- Модалка «не найдено» -->
+<div class="modal-overlay" id="notFoundModal">
+  <div class="modal center-modal">
+    <button class="modal-close" onclick="closeModal('notFoundModal')">×</button>
+    <div class="center-emoji">⚓</div>
+    <h3 class="center-title">К сожалению, сейчас нет подходящих туров под ваш запрос</h3>
+    <p class="center-text">Анонсы новых предложений уже в наших соцсетях!</p>
+  </div>
+</div>
+
+<!-- Модалка бронирования -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal booking-modal">
+    <button class="modal-close" onclick="closeModal('bookingModal')">×</button>
+    <div class="booking-label">Бронирование</div>
+    <h3 class="booking-title" id="bookingTourName">Название тура</h3>
+    <div class="booking-meta" id="bookingMeta"></div>
+    <form class="booking-form" id="bookingForm">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Ваше имя</label>
+          <input type="text" required placeholder="Как к вам обращаться">
+        </div>
+        <div class="form-field">
+          <label>Телефон</label>
+          <input type="tel" required placeholder="+7 (___) ___-__-__">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" required placeholder="you@example.com">
+      </div>
+      <div class="form-field">
+        <label>Комментарий (необязательно)</label>
+        <textarea rows="3" placeholder="Пожелания по датам, составу группы, кухне..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Отправить заявку</button>
+    </form>
+  </div>
+</div>
+
+<!-- Модалка успеха -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal center-modal">
+    <button class="modal-close" onclick="closeModal('successModal')">×</button>
+    <div class="center-emoji">✨</div>
+    <h3 class="center-title">Заявка отправлена!</h3>
+    <p class="center-text">Тимур свяжется с вами в ближайшее время и подберёт идеальный маршрут.</p>
+  </div>
+</div>
+
+<!-- Модалка регистрации -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal booking-modal">
+    <button class="modal-close" onclick="closeModal('registerModal')">×</button>
+    <div class="booking-label">Регистрация</div>
+    <h3 class="booking-title">Создайте аккаунт</h3>
+    <div class="booking-meta">Получите доступ к бронированию и персональным подборкам от Тимура.</div>
+    <form class="booking-form" id="registerForm">
+      <div class="form-field">
+        <label>Имя</label>
+        <input type="text" required placeholder="Как к вам обращаться">
+      </div>
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" required placeholder="you@example.com">
+      </div>
+      <div class="form-field">
+        <label>Пароль</label>
+        <input type="password" required minlength="6" placeholder="Минимум 6 символов">
+      </div>
+      <button type="submit" class="submit-btn">Зарегистрироваться</button>
+    </form>
+  </div>
+</div>
+
+<!-- Обучающий тур -->
+<div class="tour-layer" id="tourLayer" aria-live="polite">
+  <div class="tour-spot" id="tourSpot"></div>
+  <div class="tour-tip" id="tourTip" role="dialog" aria-label="Обучение навигации">
+    <button type="button" class="tour-close" id="tourClose" aria-label="Закрыть обучение">×</button>
+    <div class="tour-step" id="tourStep"></div>
+    <h3 class="tour-title" id="tourTitle"></h3>
+    <p class="tour-text" id="tourText"></p>
+    <div class="tour-actions">
+      <button type="button" class="tour-skip" id="tourSkip">Пропустить</button>
+      <button type="button" class="tour-next" id="tourNextBtn">Далее</button>
+    </div>
+  </div>
+</div>
+
+<!-- Тост -->
+<div class="toast" id="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
